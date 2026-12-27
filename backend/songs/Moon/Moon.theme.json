@@ -1,0 +1,59 @@
+{
+ "mood": "hopeful",
+ "bpm": 95.7,
+ "minor": false,
+ "brightness": 0.79,
+ "energy": 0.56,
+ "scene": "dunes",
+ "particles": "fireflies",
+ "speed": 1.2,
+ "celestial": {
+  "type": "sun",
+  "x": 171,
+  "y": 28,
+  "r": 8
+ },
+ "palette": {
+  "sky_top": [
+   12,
+   10,
+   28
+  ],
+  "sky_mid": [
+   31,
+   20,
+   52
+  ],
+  "sky_low": [
+   53,
+   36,
+   72
+  ],
+  "horizon_far": [
+   31,
+   20,
+   44
+  ],
+  "horizon_near": [
+   13,
+   9,
+   20
+  ],
+  "accent": [
+   255,
+   120,
+   148
+  ],
+  "lyric": [
+   217,
+   210,
+   230
+  ],
+  "sung": [
+   255,
+   235,
+   120
+  ]
+ },
+ "seed": 2987629816
+}

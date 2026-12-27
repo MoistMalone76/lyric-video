@@ -1,0 +1,26 @@
+{
+ "Moon.wav": {
+  "scene": "dunes",
+  "particles": "fireflies",
+  "palette": "night",
+  "mood": "hopeful"
+ },
+ "DRTSP - Chipmunk Vers. Terima Kasih untuk Segalanya.wav": {
+  "scene": "city",
+  "particles": "dust",
+  "palette": "ember",
+  "mood": "energetic"
+ },
+ "Quick Fixed.flac": {
+  "scene": "dunes",
+  "particles": "stars",
+  "palette": "dusk",
+  "mood": "hopeful"
+ },
+ "DRTSP - Pulang.wav": {
+  "scene": "kampung",
+  "particles": "fireflies",
+  "palette": "kampung",
+  "mood": "energetic"
+ }
+}

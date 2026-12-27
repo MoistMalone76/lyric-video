@@ -1,0 +1,61 @@
+{
+ "mood": "energetic",
+ "bpm": 143.6,
+ "minor": true,
+ "brightness": 0.51,
+ "energy": 0.36,
+ "scene": "kampung",
+ "particles": "fireflies",
+ "speed": 1.5,
+ "celestial": {
+  "type": "moon",
+  "x": 240,
+  "y": 26,
+  "r": 9
+ },
+ "palette": {
+  "sky_top": [
+   21,
+   16,
+   42
+  ],
+  "sky_mid": [
+   65,
+   38,
+   56
+  ],
+  "sky_low": [
+   156,
+   94,
+   60
+  ],
+  "horizon_far": [
+   43,
+   44,
+   35
+  ],
+  "horizon_near": [
+   16,
+   15,
+   12
+  ],
+  "accent": [
+   255,
+   188,
+   96
+  ],
+  "lyric": [
+   246,
+   232,
+   205
+  ],
+  "sung": [
+   255,
+   216,
+   120
+  ]
+ },
+ "seed": 3864456468,
+ "theme": "kampung",
+ "palette_name": "kampung"
+}

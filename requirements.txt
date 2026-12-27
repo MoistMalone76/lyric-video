@@ -1,0 +1,11 @@
+numpy
+librosa
+soundfile
+torch
+torchaudio
+demucs
+uroman
+Pillow
+imageio-ffmpeg
+arabic-reshaper
+python-bidi

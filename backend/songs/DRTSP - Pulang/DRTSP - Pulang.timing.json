@@ -1,0 +1,642 @@
+{
+ "song": "DRTSP - Pulang.wav",
+ "lines": [
+  {
+   "start": 11.53,
+   "end": 17.0,
+   "text": "Ooo... pulang...",
+   "words": [
+    {
+     "w": "Ooo...",
+     "start": 11.53,
+     "end": 12.44
+    },
+    {
+     "w": "pulang...",
+     "start": 12.78,
+     "end": 13.33
+    }
+   ]
+  },
+  {
+   "start": 24.68,
+   "end": 26.65,
+   "text": "Ooo... pulang...",
+   "words": [
+    {
+     "w": "Ooo...",
+     "start": 24.68,
+     "end": 25.62
+    },
+    {
+     "w": "pulang...",
+     "start": 25.94,
+     "end": 26.49
+    }
+   ]
+  },
+  {
+   "start": 57.95,
+   "end": 64.73,
+   "text": "Laut luas telah ku seberang,",
+   "words": [
+    {
+     "w": "Laut",
+     "start": 57.95,
+     "end": 58.55
+    },
+    {
+     "w": "luas",
+     "start": 58.55,
+     "end": 59.75
+    },
+    {
+     "w": "telah",
+     "start": 60.65,
+     "end": 61.3
+    },
+    {
+     "w": "ku",
+     "start": 61.35,
+     "end": 61.55
+    },
+    {
+     "w": "seberang,",
+     "start": 61.6,
+     "end": 62.75
+    }
+   ]
+  },
+  {
+   "start": 64.78,
+   "end": 70.68,
+   "text": "Mencari sinar di negeri orang.",
+   "words": [
+    {
+     "w": "Mencari",
+     "start": 64.78,
+     "end": 65.54
+    },
+    {
+     "w": "sinar",
+     "start": 65.68,
+     "end": 66.52
+    },
+    {
+     "w": "di",
+     "start": 67.47,
+     "end": 67.56
+    },
+    {
+     "w": "negeri",
+     "start": 67.88,
+     "end": 68.42
+    },
+    {
+     "w": "orang.",
+     "start": 68.67,
+     "end": 69.36
+    }
+   ]
+  },
+  {
+   "start": 70.73,
+   "end": 77.16,
+   "text": "Di sini ku berdiri, di bawah lampu kota,",
+   "words": [
+    {
+     "w": "Di",
+     "start": 70.73,
+     "end": 70.8
+    },
+    {
+     "w": "sini",
+     "start": 70.93,
+     "end": 71.24
+    },
+    {
+     "w": "ku",
+     "start": 71.31,
+     "end": 71.42
+    },
+    {
+     "w": "berdiri,",
+     "start": 71.55,
+     "end": 72.52
+    },
+    {
+     "w": "di",
+     "start": 73.83,
+     "end": 73.94
+    },
+    {
+     "w": "bawah",
+     "start": 74.19,
+     "end": 74.58
+    },
+    {
+     "w": "lampu",
+     "start": 74.66,
+     "end": 75.04
+    },
+    {
+     "w": "kota,",
+     "start": 75.26,
+     "end": 75.78
+    }
+   ]
+  },
+  {
+   "start": 77.21,
+   "end": 83.83,
+   "text": "Membawa rindu... yang tak pernah padam.",
+   "words": [
+    {
+     "w": "Membawa",
+     "start": 77.21,
+     "end": 78.0
+    },
+    {
+     "w": "rindu...",
+     "start": 78.34,
+     "end": 79.08
+    },
+    {
+     "w": "yang",
+     "start": 79.77,
+     "end": 80.3
+    },
+    {
+     "w": "tak",
+     "start": 80.6,
+     "end": 80.84
+    },
+    {
+     "w": "pernah",
+     "start": 80.95,
+     "end": 81.64
+    },
+    {
+     "w": "padam.",
+     "start": 81.83,
+     "end": 82.52
+    }
+   ]
+  },
+  {
+   "start": 83.88,
+   "end": 90.33,
+   "text": "Darah mengalir, tanah memanggil,",
+   "words": [
+    {
+     "w": "Darah",
+     "start": 83.88,
+     "end": 84.36
+    },
+    {
+     "w": "mengalir,",
+     "start": 84.55,
+     "end": 86.1
+    },
+    {
+     "w": "tanah",
+     "start": 87.17,
+     "end": 87.62
+    },
+    {
+     "w": "memanggil,",
+     "start": 87.78,
+     "end": 89.1
+    }
+   ]
+  },
+  {
+   "start": 90.38,
+   "end": 96.75,
+   "text": "Jauh berjalan, jiwa kembali.",
+   "words": [
+    {
+     "w": "Jauh",
+     "start": 90.38,
+     "end": 90.94
+    },
+    {
+     "w": "berjalan,",
+     "start": 91.07,
+     "end": 92.5
+    },
+    {
+     "w": "jiwa",
+     "start": 93.67,
+     "end": 94.08
+    },
+    {
+     "w": "kembali.",
+     "start": 94.3,
+     "end": 95.52
+    }
+   ]
+  },
+  {
+   "start": 96.8,
+   "end": 105.23,
+   "text": "Dengarlah gema... suara negeri!",
+   "words": [
+    {
+     "w": "Dengarlah",
+     "start": 96.8,
+     "end": 97.94
+    },
+    {
+     "w": "gema...",
+     "start": 98.04,
+     "end": 103.45
+    },
+    {
+     "w": "suara",
+     "start": 103.5,
+     "end": 104.25
+    },
+    {
+     "w": "negeri!",
+     "start": 104.3,
+     "end": 105.2
+    }
+   ]
+  },
+  {
+   "start": 105.28,
+   "end": 109.25,
+   "text": "Pulang!",
+   "words": [
+    {
+     "w": "Pulang!",
+     "start": 105.28,
+     "end": 106.28
+    }
+   ]
+  },
+  {
+   "start": 109.3,
+   "end": 111.92,
+   "text": "Kembali ke asal.",
+   "words": [
+    {
+     "w": "Kembali",
+     "start": 109.3,
+     "end": 110.06
+    },
+    {
+     "w": "ke",
+     "start": 110.28,
+     "end": 110.41
+    },
+    {
+     "w": "asal.",
+     "start": 110.68,
+     "end": 111.92
+    }
+   ]
+  },
+  {
+   "start": 111.92,
+   "end": 116.01,
+   "text": "Pulang!",
+   "words": [
+    {
+     "w": "Pulang!",
+     "start": 111.92,
+     "end": 112.74
+    }
+   ]
+  },
+  {
+   "start": 116.06,
+   "end": 119.04,
+   "text": "Kasih takkan pudar!",
+   "words": [
+    {
+     "w": "Kasih",
+     "start": 116.06,
+     "end": 116.9
+    },
+    {
+     "w": "takkan",
+     "start": 117.13,
+     "end": 117.85
+    },
+    {
+     "w": "pudar!",
+     "start": 117.9,
+     "end": 118.95
+    }
+   ]
+  },
+  {
+   "start": 153.6,
+   "end": 161.27,
+   "text": "Biar ribut menghentam dada,",
+   "words": [
+    {
+     "w": "Biar",
+     "start": 153.6,
+     "end": 155.25
+    },
+    {
+     "w": "ribut",
+     "start": 155.25,
+     "end": 156.25
+    },
+    {
+     "w": "menghentam",
+     "start": 156.3,
+     "end": 157.34
+    },
+    {
+     "w": "dada,",
+     "start": 157.4,
+     "end": 157.85
+    }
+   ]
+  },
+  {
+   "start": 161.32,
+   "end": 167.42,
+   "text": "Bayangmu bonda sentiasa ada.",
+   "words": [
+    {
+     "w": "Bayangmu",
+     "start": 161.32,
+     "end": 162.08
+    },
+    {
+     "w": "bonda",
+     "start": 162.21,
+     "end": 162.76
+    },
+    {
+     "w": "sentiasa",
+     "start": 162.95,
+     "end": 163.76
+    },
+    {
+     "w": "ada.",
+     "start": 164.11,
+     "end": 164.38
+    }
+   ]
+  },
+  {
+   "start": 167.47,
+   "end": 174.08,
+   "text": "Langkah bertukar, rentak berbeza,",
+   "words": [
+    {
+     "w": "Langkah",
+     "start": 167.47,
+     "end": 168.22
+    },
+    {
+     "w": "bertukar,",
+     "start": 168.35,
+     "end": 169.5
+    },
+    {
+     "w": "rentak",
+     "start": 170.78,
+     "end": 171.44
+    },
+    {
+     "w": "berbeza,",
+     "start": 171.64,
+     "end": 172.56
+    }
+   ]
+  },
+  {
+   "start": 174.13,
+   "end": 179.68,
+   "text": "Namun akarku... kekal di sana.",
+   "words": [
+    {
+     "w": "Namun",
+     "start": 174.13,
+     "end": 174.68
+    },
+    {
+     "w": "akarku...",
+     "start": 174.69,
+     "end": 175.84
+    },
+    {
+     "w": "kekal",
+     "start": 176.13,
+     "end": 176.62
+    },
+    {
+     "w": "di",
+     "start": 176.74,
+     "end": 176.84
+    },
+    {
+     "w": "sana.",
+     "start": 176.97,
+     "end": 177.5
+    }
+   ]
+  },
+  {
+   "start": 179.72,
+   "end": 185.88,
+   "text": "Walau ke hujung dunia ku pergi...",
+   "words": [
+    {
+     "w": "Walau",
+     "start": 179.72,
+     "end": 180.12
+    },
+    {
+     "w": "ke",
+     "start": 180.12,
+     "end": 180.24
+    },
+    {
+     "w": "hujung",
+     "start": 180.26,
+     "end": 181.14
+    },
+    {
+     "w": "dunia",
+     "start": 181.14,
+     "end": 183.38
+    },
+    {
+     "w": "ku",
+     "start": 183.38,
+     "end": 183.52
+    },
+    {
+     "w": "pergi...",
+     "start": 183.52,
+     "end": 184.18
+    }
+   ]
+  },
+  {
+   "start": 185.93,
+   "end": 192.63,
+   "text": "Tanah ini jua tempatku mati.",
+   "words": [
+    {
+     "w": "Tanah",
+     "start": 185.93,
+     "end": 186.42
+    },
+    {
+     "w": "ini",
+     "start": 186.57,
+     "end": 186.86
+    },
+    {
+     "w": "jua",
+     "start": 186.99,
+     "end": 187.7
+    },
+    {
+     "w": "tempatku",
+     "start": 187.72,
+     "end": 190.05
+    },
+    {
+     "w": "mati.",
+     "start": 190.1,
+     "end": 190.8
+    }
+   ]
+  },
+  {
+   "start": 192.68,
+   "end": 200.23,
+   "text": "Dengar! Gendang bertingkah!",
+   "words": [
+    {
+     "w": "Dengar!",
+     "start": 192.68,
+     "end": 194.34
+    },
+    {
+     "w": "Gendang",
+     "start": 197.72,
+     "end": 198.95
+    },
+    {
+     "w": "bertingkah!",
+     "start": 199.12,
+     "end": 200.2
+    }
+   ]
+  },
+  {
+   "start": 200.28,
+   "end": 204.51,
+   "text": "Pulang!",
+   "words": [
+    {
+     "w": "Pulang!",
+     "start": 200.28,
+     "end": 201.32
+    }
+   ]
+  },
+  {
+   "start": 204.56,
+   "end": 207.17,
+   "text": "Kembali ke asal.",
+   "words": [
+    {
+     "w": "Kembali",
+     "start": 204.56,
+     "end": 205.42
+    },
+    {
+     "w": "ke",
+     "start": 205.71,
+     "end": 205.83
+    },
+    {
+     "w": "asal.",
+     "start": 206.14,
+     "end": 206.88
+    }
+   ]
+  },
+  {
+   "start": 207.22,
+   "end": 211.07,
+   "text": "Pulang!",
+   "words": [
+    {
+     "w": "Pulang!",
+     "start": 207.22,
+     "end": 207.86
+    }
+   ]
+  },
+  {
+   "start": 211.12,
+   "end": 213.64,
+   "text": "Kasih takkan pudar!",
+   "words": [
+    {
+     "w": "Kasih",
+     "start": 211.12,
+     "end": 211.5
+    },
+    {
+     "w": "takkan",
+     "start": 211.6,
+     "end": 212.5
+    },
+    {
+     "w": "pudar!",
+     "start": 212.6,
+     "end": 213.6
+    }
+   ]
+  },
+  {
+   "start": 224.7,
+   "end": 227.15,
+   "text": "Langkah pulang...",
+   "words": [
+    {
+     "w": "Langkah",
+     "start": 224.7,
+     "end": 225.55
+    },
+    {
+     "w": "pulang...",
+     "start": 225.8,
+     "end": 227.1
+    }
+   ]
+  },
+  {
+   "start": 227.2,
+   "end": 236.1,
+   "text": "Jiwa kembali...",
+   "words": [
+    {
+     "w": "Jiwa",
+     "start": 227.2,
+     "end": 231.4
+    },
+    {
+     "w": "kembali...",
+     "start": 231.45,
+     "end": 233.15
+    }
+   ]
+  }
+ ]
+}

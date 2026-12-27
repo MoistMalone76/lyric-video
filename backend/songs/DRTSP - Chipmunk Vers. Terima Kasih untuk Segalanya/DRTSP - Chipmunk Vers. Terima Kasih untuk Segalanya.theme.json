@@ -1,0 +1,59 @@
+{
+ "mood": "energetic",
+ "bpm": 136.0,
+ "minor": false,
+ "brightness": 0.63,
+ "energy": 0.37,
+ "scene": "city",
+ "particles": "dust",
+ "speed": 1.45,
+ "celestial": {
+  "type": "sun",
+  "x": 87,
+  "y": 26,
+  "r": 13
+ },
+ "palette": {
+  "sky_top": [
+   13,
+   8,
+   20
+  ],
+  "sky_mid": [
+   44,
+   18,
+   39
+  ],
+  "sky_low": [
+   95,
+   40,
+   48
+  ],
+  "horizon_far": [
+   38,
+   18,
+   32
+  ],
+  "horizon_near": [
+   14,
+   8,
+   13
+  ],
+  "accent": [
+   255,
+   103,
+   90
+  ],
+  "lyric": [
+   228,
+   213,
+   219
+  ],
+  "sung": [
+   255,
+   170,
+   120
+  ]
+ },
+ "seed": 1248137374
+}
