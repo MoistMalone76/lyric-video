@@ -11,11 +11,7 @@
 *.ps1 text eol=lf
 *.lrc text eol=lf
 # Binary assets
-*.wav binary
-*.flac binary
 *.mp4 binary
-*.mp3 binary
-*.m4a binary
 *.ttf binary
 *.otf binary
 *.png binary
