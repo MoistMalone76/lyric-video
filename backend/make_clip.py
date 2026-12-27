@@ -26,7 +26,7 @@ START = float(_arg("--start", "0"))
 END = float(_arg("--end", "30"))
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = _arg("--out", os.path.join(_ROOT, TITLE + " clip.mp4"))
-FONT_DIR = r"C:\Projects\lyric-video\backend\fonts"
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 
 W, H, FPS, SCALE = 270, 480, 30, 4
 OUT_W, OUT_H = W * SCALE, H * SCALE
@@ -43,8 +43,10 @@ if not os.path.exists(AR_PATH):
     AR_PATH = r"C:\Windows\Fonts\segoeui.ttf"
 font_ar = ImageFont.truetype(AR_PATH, 15)
 _GEORGIA_I = r"C:\Windows\Fonts\georgiai.ttf"
-f_trans = ImageFont.truetype(
-    _GEORGIA_I if os.path.exists(_GEORGIA_I) else r"C:\Windows\Fonts\georgia.ttf", 11)
+_GEO_FALLBACK = _GEORGIA_I if os.path.exists(_GEORGIA_I) else os.path.join(FONT_DIR, "Silkscreen-Regular.ttf")
+if not os.path.exists(_GEO_FALLBACK):
+    _GEO_FALLBACK = PIXEL_FONT
+f_trans = ImageFont.truetype(_GEO_FALLBACK, 11)
 
 # ---------------------------------------------------------------- data
 base = os.path.splitext(SONG)[0]
@@ -405,7 +407,7 @@ def render():
 def stills():
     for t in [START + 2, START + DUR / 2, START + DUR - 2]:
         build_frame(t).resize((OUT_W, OUT_H), Image.NEAREST).save(
-            rf"C:\Projects\lyric-video\clip_still_{int(t)}.png")
+            os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f"clip_still_{int(t)}.png"))
         print("saved still", int(t))
 
 

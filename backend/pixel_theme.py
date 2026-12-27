@@ -38,7 +38,7 @@ THEME_ARG = _arg("--theme", None)
 SCENE_ARG = _arg("--scene", None)
 PALETTE_ARG = _arg("--palette", None)
 PARTICLES_ARG = _arg("--particles", None)
-FONT_DIR = r"C:\Projects\lyric-video\backend\fonts"
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 
 W, H, FPS, SCALE = 320, 180, 30, 4
 OUT_W, OUT_H = W * SCALE, H * SCALE
@@ -52,16 +52,20 @@ font_ar = ImageFont.truetype(AR_PATH, 14)
 font_ar_end = ImageFont.truetype(AR_PATH, 22)
 
 # high-resolution text layer (drawn after the pixel scenery is upscaled)
-f_lyric_hi = ImageFont.truetype(r"C:\Windows\Fonts\segoeui.ttf", 34)
+_SEGOE = r"C:\Windows\Fonts\segoeui.ttf" if os.path.exists(r"C:\Windows\Fonts\segoeui.ttf") else os.path.join(FONT_DIR, "PressStart2P-Regular.ttf")
+f_lyric_hi = ImageFont.truetype(_SEGOE, 34)
 _GEORGIA_I = r"C:\Windows\Fonts\georgiai.ttf"
-f_trans_hi = ImageFont.truetype(
-    _GEORGIA_I if os.path.exists(_GEORGIA_I) else r"C:\Windows\Fonts\georgia.ttf", 22)
+_GEO_FALLBACK2 = _GEORGIA_I if os.path.exists(_GEORGIA_I) else os.path.join(FONT_DIR, "Silkscreen-Regular.ttf")
+if not os.path.exists(_GEO_FALLBACK2):
+    _GEO_FALLBACK2 = os.path.join(FONT_DIR, "PressStart2P-Regular.ttf")
+f_trans_hi = ImageFont.truetype(_GEO_FALLBACK2, 22)
 font_ar_hi = ImageFont.truetype(AR_PATH, 44)
 font_ar_end = ImageFont.truetype(AR_PATH, 52)
 f_head_hi = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", 16)
 f_intro_hi = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", 64)
 f_intro_sub = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", 20)
-f_end_hi = ImageFont.truetype(r"C:\Windows\Fonts\georgia.ttf", 60)
+_GEO2 = r"C:\Windows\Fonts\georgia.ttf" if os.path.exists(r"C:\Windows\Fonts\georgia.ttf") else os.path.join(FONT_DIR, "Silkscreen-Regular.ttf")
+f_end_hi = ImageFont.truetype(_GEO2, 60)
 
 # Equalizer colours are fixed high-contrast cyan/mint so the bars stand out
 # from the warm kampung dusk background instead of blending into the palette.
@@ -819,7 +823,7 @@ def render():
 
 def stills():
     for t in [20, 37, 57, 90, 127, 150, 170]:
-        build_frame(float(t)).save(rf"C:\Projects\lyric-video\px_still_{t:03d}.png")
+        build_frame(float(t)).save(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f"px_still_{t:03d}.png"))
         print("saved still", t)
 
 

@@ -22,7 +22,7 @@ def _arg(name, default):
 
 SONG = _arg("--song", os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                    "songs", "Moon", "Moon.wav"))
-OUT = _arg("--out", r"C:\Projects\lyric-video\draft_moon_cine.mp4")
+OUT = _arg("--out", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "draft_moon_cine.mp4"))
 TITLE = _arg("--title", "Moon")
 BG_IMAGE = _arg("--bg", "")
 PALETTE_NAME = _arg("--palette", None)
@@ -51,7 +51,7 @@ if SCENE is None or PALETTE_NAME is None:
         }[_mood])
     print(f"auto theme: mood={_mood} bpm={_feat['bpm']} scene={SCENE} palette={PALETTE_NAME}")
 PROJ = os.path.dirname(SONG)
-FONT_DIR = r"C:\Projects\lyric-video\backend\fonts"
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 
 VERTICAL = "--vertical" in sys.argv
 W, H = (1080, 1920) if VERTICAL else (1280, 720)
@@ -966,7 +966,7 @@ def render():
 
 def stills():
     for t in [20, 37, 57, 90, 127, 150, 170]:
-        build_frame(float(t)).save(rf"C:\Projects\lyric-video\cine_still_{t:03d}.png")
+        build_frame(float(t)).save(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f"cine_still_{t:03d}.png"))
         print("saved still", t)
 
 

@@ -28,7 +28,7 @@ SONG = _arg("--song", os.path.join(os.path.dirname(os.path.abspath(__file__)),
 TITLE = _arg("--title", "Moon")
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = _arg("--out", os.path.join(_ROOT, TITLE + " anim.mp4"))
-FONT_DIR = r"C:\Projects\lyric-video\backend\fonts"
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 
 LW, LH, FPS, SCALE = 320, 180, 30, 4     # low-res scene grid
 W, H = LW * SCALE, LH * SCALE            # 1280x720 text space
@@ -39,7 +39,7 @@ f16 = ImageFont.truetype(_FPX, 16)
 f32 = ImageFont.truetype(_FPX, 32)
 _AR = FONT_DIR + r"\Amiri-Regular.ttf"
 if not os.path.exists(_AR):
-    _AR = r"C:\Windows\Fonts\segoeui.ttf"
+    _AR = os.path.join(FONT_DIR, "PressStart2P-Regular.ttf")
 f_ar = ImageFont.truetype(_AR, 44)
 f_head = ImageFont.truetype(_FPX, 16)
 f_end = ImageFont.truetype(_FPX, 32)
@@ -440,7 +440,7 @@ def render():
 
 def stills():
     for t in [10, 25, 45, 60, 75]:
-        build_frame(float(t)).save(rf"C:\Projects\lyric-video\anim_still_{t:03d}.png")
+        build_frame(float(t)).save(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f"anim_still_{t:03d}.png"))
         print("saved still", t)
 
 
