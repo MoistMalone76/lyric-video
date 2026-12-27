@@ -1,97 +1,95 @@
-# Lyric‑Video Generator
+# Lyric-Video Generator
 
-A fully‑automated, open‑source pipeline that turns a song (audio + lyrics) into a **pixel‑styled** or **cinematic** lyric video **and** a vertical 9:16 social‑clip.
+Turn a song (audio + lyrics) into a **pixel-styled** or **cinematic** lyric video,
+plus a vertical 9:16 clip for social media. Everything runs on your own computer.
+No API keys and no internet connection are needed.
 
----
+## What it looks like
 
-## Features
-- **Deterministic theme** – song analysis (BPM, energy, brightness, key) + lyric‑keyword detection seeds a unique visual theme (scene, palette, particles). The same song always renders the same style unless you override it.
-- **Accurate lyric sync** – forced‑alignment (MMS‑FA) on an isolated vocal stem produces line‑ and word‑level timestamps (`.timing.json`). A comprehensive checker validates timing, LRC, and vocal‑stem consistency.
-- **Two rendering styles** –
-  - *Pixel* (procedural pixel‑art background, high‑contrast cyan/mint equalizer bars).
-  - *Cinematic* (painterly background, optional custom picture).
-- **Vertical clip** – automatically extracts the chorus (second most‑repeated line) into a 1080×1920 clip ready for Instagram Reels, TikTok, etc.
-- **Extensible** – add new theme presets by editing `pixel_theme.py` (just a few dict entries).
-- **Tested** – 37 unit tests covering alignment, timing, theme, rendering, and media metadata.
+![Pixel scene 1](screenshots/pixel-scene-1.png)
+![Pixel scene 2](screenshots/pixel-scene-2.png)
+![Pixel scene 3](screenshots/pixel-scene-3.png)
 
----
+## What you need
 
-## Quick‑Start
-```bash
-# 1. Clone / open this repo (already at C:\Projects\lyric-video)
-#    Large audio/stem files are stored with Git LFS; install Git LFS first:
-#      https://git-lfs.com   then run `git lfs install` before cloning.
-# 2. Create a Python virtual environment (recommended)
-python -m venv .venv
-.venv\Scripts\activate
+- A computer with **Python 3.9 or newer**.
+- The packages listed in `requirements.txt`.
+- **Git LFS** (large audio files are stored with Git LFS). Install it from
+  https://git-lfs.com, then run `git lfs install` once.
+- `ffmpeg` is optional. It is only needed for the optional screenshot step.
 
-# 3. Install dependencies
-pip install -r requirements.txt
+## Step-by-step (for beginners)
 
-# 4. Add a song
-#    Create a folder under backend\songs\<song_name> and place:
-#      - audio file (.wav, .flac, .mp3, .m4a)
-#      - <song>.lyrics.txt (one line per lyric line)
-#      - optional <song>.translations.txt
+1. **Get the code**
+   ```bash
+   git clone https://github.com/MoistMalone76/lyric-video.git
+   cd lyric-video
+   ```
+2. **Create a virtual environment** (recommended)
+   ```bash
+   python -m venv .venv
+   # Windows:
+   .venv\Scripts\activate
+   # macOS / Linux:
+   source .venv/bin/activate
+   ```
+3. **Install the packages**
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. **Add a song**
+   - Create a folder: `backend\songs\My Song`
+   - Put your audio file in it (`.wav`, `.flac`, `.mp3`, or `.m4a`).
+   - Add a text file named `My Song.lyrics.txt` with one lyric line per line.
+   - Optional: add `My Song.translations.txt` for translations.
+5. **Align lyrics to the audio** (creates timing files)
+   ```bash
+   python backend\align.py --song "backend\songs\My Song\My Song.wav"
+   ```
+6. **Check the timing** (optional but recommended)
+   ```bash
+   python backend\check_timing.py "backend\songs\My Song\My Song.wav"
+   ```
+7. **Render the video**
+   ```bash
+   python backend\make_video.py --song "backend\songs\My Song\My Song.wav" --title "My Song"
+   ```
+   A full video and a vertical clip are saved in the project folder.
+8. **Run the tests** to make sure everything works
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
 
-# 5. Align lyrics to audio (generates timing, LRC, vocal stem)
-python backend\align.py --song "backend\songs\<song>\<song>.wav"
+## Useful options
 
-# 6. Run the test suite to verify everything works
-python -m unittest discover -s tests -v
+| Option | What it does |
+|--------|--------------|
+| `--style pixel` or `--style cinematic` | Force a rendering style. |
+| `--theme kampung` | Use a named theme preset. |
+| `--scene hills\|dunes\|waves\|city\|forest` | Set the background scene. |
+| `--palette night\|dusk\|ember` | Set the colour palette. |
+| `--particles stars\|fireflies\|dust` | Choose a particle effect. |
+| `--dry-run` | Show the plan without creating files. |
+| `--no-clip` | Skip the vertical clip. |
+| `--bg picture.jpg` | Use your own background picture (cinematic mode). |
 
-# 7. Render the full video (pixel style by default)
-python backend\make_video.py --song "backend\songs\<song>\<song>.wav" --title "<Display Title>"
+## Where files are stored
 
-# 8. (Optional) Render a vertical clip
-python backend\make_clip.py --song "backend\songs\<song>\<song>.wav" --title "<Display Title>"
-```
-
----
-
-## Advanced Usage
-| Option | Description |
-|--------|-------------|
-| `--style pixel|cinematic` | Force a specific rendering style.
-| `--theme <preset>` | Override the auto‑detected theme (e.g., `kampung`).
-| `--scene dunes|city|...` | Manually set the background scene.
-| `--palette night|dusk|ember|...` | Manually set the colour palette.
-| `--particles stars|fireflies|dust|...` | Choose particle effect.
-| `--dry-run` | Show the rendering plan without creating files.
-| `--no-clip` | Skip automatic vertical‑clip generation.
-| `--bg <image.jpg>` | Use a custom background picture (cinematic mode only).
-
----
-
-## Security & Compatibility Notes
-- **No network calls** – the entire pipeline runs locally; no API keys or external services are required.
-- **Subprocess usage** – commands are built from internal paths and titles. Avoid passing untrusted user input directly to the CLI; the scripts assume the caller controls the arguments.
-- **Supported platforms** – Windows (PowerShell) and Unix‑like systems with Python 3.9+ and the listed Python packages.
-- **Dependencies** – see `requirements.txt`. If you do not need the deep‑learning based aligner, you can skip installing `torch`, `torchaudio`, and `demucs` – the fallback uses the pure‑Python version (slower but works).
-- **License** – the repository is MIT‑licensed (see `LICENSE` if present). All third‑party libraries are used under their respective licences.
-
----
-
-## Generating a Screenshot (optional)
-If you want a quick visual preview of a rendered video frame, you can extract a frame with `ffmpeg` after rendering:
-```bash
-ffmpeg -i "DRTSP - Pulang.mp4" -ss 00:00:05 -vframes 1 preview.png
-```
-The resulting `preview.png` can be used in documentation or promotional material.
-
----
+- Final videos go in the project root folder.
+- Scripts, fonts, and themes live in `backend\`.
+- Each song has its own folder under `backend\songs\` with the audio, lyrics,
+  timing, theme, and (optional) vocal stem.
 
 ## Troubleshooting
-- **Missing `imageio_ffmpeg`** – install it via `pip install imageio-ffmpeg`. The tests that probe rendered media will be skipped if the library is unavailable.
-- **Audio‑cpp alignment** – run `backend\setup_audiocpp.ps1` once to install the native `audio.cpp` backend (requires Vulkan support for the speed‑up).
-- **ASR cross‑check warnings** – these are informational; they indicate a mismatch between the timing file and an optional ASR transcript.
-- **Test failures** – ensure you have the required Python packages and that the `backend/songs` folder contains the original media files (they are part of the repo).
 
----
+- **Missing `imageio_ffmpeg`** – run `pip install imageio-ffmpeg`.
+- **Audio alignment is slow** – run `backend\setup_audiocpp.ps1` once to install
+  the faster native backend (needs Vulkan support).
+- **Tests fail** – make sure the `backend\songs` folder contains the original
+  media files; they are part of the repository.
+- **Fonts not found on Linux/macOS** – the project uses bundled fonts; make sure
+  you cloned with Git LFS so the font files are present.
 
-## Contributing
-Feel free to fork the repo, add new theme presets, improve the alignment pipeline, or add CI integration. All contributions should include unit tests for new functionality.
+## License
 
----
-
-*Prepared on $(date)*
+MIT. See the `LICENSE` file.
