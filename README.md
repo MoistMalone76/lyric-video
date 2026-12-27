@@ -19,6 +19,8 @@ A fully‑automated, open‑source pipeline that turns a song (audio + lyrics) i
 ## Quick‑Start
 ```bash
 # 1. Clone / open this repo (already at C:\Projects\lyric-video)
+#    Large audio/stem files are stored with Git LFS; install Git LFS first:
+#      https://git-lfs.com   then run `git lfs install` before cloning.
 # 2. Create a Python virtual environment (recommended)
 python -m venv .venv
 .venv\Scripts\activate
