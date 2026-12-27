@@ -32,13 +32,13 @@ W, H, FPS, SCALE = 270, 480, 30, 4
 OUT_W, OUT_H = W * SCALE, H * SCALE
 DUR = max(END - START, 1.0)
 
-PIXEL_FONT = FONT_DIR + r"\PressStart2P-Regular.ttf"
+PIXEL_FONT = os.path.join(FONT_DIR, 'PressStart2P-Regular.ttf')
 font8 = ImageFont.truetype(PIXEL_FONT, 8)
 # Opening title card (seconds relative to the clip start). It sits in the band
 # between the header and the lyric rows, so it never covers the first lyric.
 CLIP_TITLE_IN = 0.35
 CLIP_TITLE_OUT = 5.5
-AR_PATH = FONT_DIR + r"\Amiri-Regular.ttf"
+AR_PATH = os.path.join(FONT_DIR, 'Amiri-Regular.ttf')
 if not os.path.exists(AR_PATH):
     AR_PATH = r"C:\Windows\Fonts\segoeui.ttf"
 font_ar = ImageFont.truetype(AR_PATH, 15)

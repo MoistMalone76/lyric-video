@@ -43,9 +43,9 @@ FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 W, H, FPS, SCALE = 320, 180, 30, 4
 OUT_W, OUT_H = W * SCALE, H * SCALE
 
-font8 = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", 8)
-font16 = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", 16)
-AR_PATH = FONT_DIR + r"\Amiri-Regular.ttf"
+font8 = ImageFont.truetype(os.path.join(FONT_DIR, 'PressStart2P-Regular.ttf'), 8)
+font16 = ImageFont.truetype(os.path.join(FONT_DIR, 'PressStart2P-Regular.ttf'), 16)
+AR_PATH = os.path.join(FONT_DIR, 'Amiri-Regular.ttf')
 if not os.path.exists(AR_PATH):
     AR_PATH = r"C:\Windows\Fonts\segoeui.ttf"
 font_ar = ImageFont.truetype(AR_PATH, 14)
@@ -61,9 +61,9 @@ if not os.path.exists(_GEO_FALLBACK2):
 f_trans_hi = ImageFont.truetype(_GEO_FALLBACK2, 22)
 font_ar_hi = ImageFont.truetype(AR_PATH, 44)
 font_ar_end = ImageFont.truetype(AR_PATH, 52)
-f_head_hi = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", 16)
-f_intro_hi = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", 64)
-f_intro_sub = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", 20)
+f_head_hi = ImageFont.truetype(os.path.join(FONT_DIR, 'PressStart2P-Regular.ttf'), 16)
+f_intro_hi = ImageFont.truetype(os.path.join(FONT_DIR, 'PressStart2P-Regular.ttf'), 64)
+f_intro_sub = ImageFont.truetype(os.path.join(FONT_DIR, 'PressStart2P-Regular.ttf'), 20)
 _GEO2 = r"C:\Windows\Fonts\georgia.ttf" if os.path.exists(r"C:\Windows\Fonts\georgia.ttf") else os.path.join(FONT_DIR, "Silkscreen-Regular.ttf")
 f_end_hi = ImageFont.truetype(_GEO2, 60)
 
@@ -704,7 +704,7 @@ def draw_intro_title(layer, t):
         size = font.size
         while size > 24 and font.getlength(TITLE) > max_w:
             size -= 4
-            font = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", size)
+            font = ImageFont.truetype(os.path.join(FONT_DIR, 'PressStart2P-Regular.ttf'), size)
     tw = font.getlength(TITLE)
     x = (OUT_W - tw) / 2
     y = 236

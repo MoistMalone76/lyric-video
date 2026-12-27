@@ -33,11 +33,11 @@ FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 LW, LH, FPS, SCALE = 320, 180, 30, 4     # low-res scene grid
 W, H = LW * SCALE, LH * SCALE            # 1280x720 text space
 
-_FPX = FONT_DIR + r"\PressStart2P-Regular.ttf"
+_FPX = os.path.join(FONT_DIR, 'PressStart2P-Regular.ttf')
 f24 = ImageFont.truetype(_FPX, 24)
 f16 = ImageFont.truetype(_FPX, 16)
 f32 = ImageFont.truetype(_FPX, 32)
-_AR = FONT_DIR + r"\Amiri-Regular.ttf"
+_AR = os.path.join(FONT_DIR, 'Amiri-Regular.ttf')
 if not os.path.exists(_AR):
     _AR = os.path.join(FONT_DIR, "PressStart2P-Regular.ttf")
 f_ar = ImageFont.truetype(_AR, 44)

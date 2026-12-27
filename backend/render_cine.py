@@ -418,7 +418,7 @@ def make_terminal_background():
     rng = random.Random(61)
     base = Image.new("RGB", (ZW, ZH), (6, 10, 8))
     d = ImageDraw.Draw(base)
-    f = ImageFont.truetype(FONT_DIR + r"\PressStart2P-Regular.ttf", 10)
+    f = ImageFont.truetype(os.path.join(FONT_DIR, 'PressStart2P-Regular.ttf'), 10)
     chars = "01abcdefghijklmnopqrstuvwxyz{}<>/\\|=+*#$%&@"
     for gy in range(14, ZH - 10, 22):
         for gx in range(12, ZW - 10, 22):
