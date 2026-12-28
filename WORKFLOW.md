@@ -111,6 +111,42 @@ python backend\render_cine.py --song "backend\songs\<song>\<song>.wav" --title "
 ```
 Optional `--bg picture.jpg` uses your own artwork as the background.
 
+### Karaoke mode (sing-along)
+Add `--karaoke` to `make_video.py` (either style) or directly to
+`pixel_theme.py` / `render_cine.py`:
+```
+python backend\make_video.py --song "backend\songs\<song>\<song>.wav" --title "Song Title" --karaoke --out "C:\Projects\lyric-video\Song Title karaoke.mp4"
+```
+The sung line stays centred with the usual word-by-word highlight; the
+previous and next lines are shown dimmed above and below it (unsung colour,
+~38% opacity, no translation subtext). In gaps/intros the upcoming line is
+centred dimmed, and after the last line only it remains as the dimmed top
+line so the centre stays free for the end card. The window logic lives in
+`backend\karaoke.py` (`karaoke_window`). Without `--karaoke` every render is
+unchanged. The auto social clip is not karaoke-styled. A song without
+`<song>.timing.json` renders as before (no lyrics to window).
+
+### Vocal-free (instrumental) rendering
+`--no-vocals` (with or without `--karaoke`) renders to the backing track
+instead of the full mix:
+```
+python backend\make_video.py --song "backend\songs\<song>\<song>.wav" --title "Song Title" --karaoke --no-vocals
+python backend\make_instrumental.py --song "backend\songs\<song>\<song>.wav" [--force] [--engine auto|audiocpp|torch]
+```
+Guide vocal: `--vocal-level L` (0.0-1.0) on either script plays
+instrumental + L*vocals (`stems\<song>_vocalmix<NN>.wav`, built/reused on
+demand) - e.g. `--vocal-level 0.25` for a quiet sing-along guide. Level 0 is
+`--no-vocals`; level 1.0 is the original mix. Out-of-range levels are a
+usage error.
+
+`make_instrumental.py` separates with Demucs (audio.cpp/Vulkan when
+resolvable, else torch CPU) and saves `stems\<song>_instrumental.wav` =
+drums+bass+other summed (also refreshes `<song>_vocals.wav` when missing);
+`make_video.py` builds it on demand and refuses to render with vocals if
+separation fails. `--no-vocals` also applies to the auto social clip.
+Expect normal Demucs bleed (reverb tails, backing vocals may remain in the
+instrumental) - a sing-along practice track, not a studio instrumental.
+
 ## 5. Social clip (automatic)
 `make_video.py` also renders a vertical 9:16 clip (1080x1920, chorus section,
 safe-area aware) next to the full video: `"<Title> clip.mp4"`. The chorus is

@@ -6,7 +6,12 @@
 #
 # Usage: python make_video.py --song "backend\songs\Song\Song.wav" --title "Title"
 #                             [--style pixel|cinematic] [--theme kampung]
-#                             [--scene SCENE] [--no-clip] [--dry-run]
+#                             [--scene SCENE] [--karaoke] [--no-clip] [--dry-run]
+# --karaoke draws the sung line centred with word highlight plus the
+# neighbouring lines dimmed above/below (pixel and cinematic).
+# --no-vocals renders to the instrumental stem (stems\<song>_instrumental.wav,
+# built by make_instrumental.py when missing) instead of the full mix.
+# --vocal-level 0.25 instead plays instrumental + 25% vocals (guide vocal).
 # --song may also be a song folder (backend\songs\<Song>) or just the folder
 # name. Layout: backend\songs\<Song>\<Song>.<audio|timing.json|lrc|theme.json|
 # lyrics.txt|translations.txt> and backend\songs\<Song>\stems\<Song>_vocals.wav.
@@ -95,6 +100,32 @@ def main():
     # Final videos live in the project root (backend\songs holds the sources).
     out = _arg("--out", os.path.join(os.path.dirname(BACK), title + ".mp4"))
     style = _arg("--style", None)
+    karaoke = "--karaoke" in sys.argv
+    no_vocals = "--no-vocals" in sys.argv
+    _base = os.path.splitext(os.path.basename(song))[0]
+    _stems = os.path.join(os.path.dirname(os.path.abspath(song)), "stems")
+    instrumental = os.path.join(_stems, _base + "_instrumental.wav")
+    # --vocal-level L: play instrumental + L*vocals (guide vocal). 0 = same as
+    # --no-vocals; 1 = original mix (no override). Overrides --no-vocals.
+    vocal_level = None
+    if "--vocal-level" in sys.argv:
+        _raw = _arg("--vocal-level", None)
+        try:
+            vocal_level = float(_raw)
+        except (TypeError, ValueError):
+            print(f"ERROR: --vocal-level {_raw!r} is not a number (use 0.0-1.0)")
+            return 2
+        if not 0.0 <= vocal_level <= 1.0:
+            print(f"ERROR: --vocal-level {vocal_level} out of range (use 0.0-1.0)")
+            return 2
+    play_audio = None
+    if vocal_level is not None and vocal_level < 1.0:
+        if vocal_level == 0:
+            play_audio = instrumental
+        else:
+            play_audio = os.path.join(_stems, f"{_base}_vocalmix{round(vocal_level * 100)}.wav")
+    elif no_vocals:
+        play_audio = instrumental
     theme = _arg("--theme", None)
     scene = _arg("--scene", None)
     if theme is None and style != "cinematic":
@@ -107,8 +138,22 @@ def main():
     print(f"lottery picked: {style}")
     if theme:
         print(f"song theme: {theme}")
+    if play_audio is not None:
+        print(f"instrumental: {play_audio}")
+        if vocal_level is not None:
+            print(f"vocal level: {vocal_level}")
     if "--dry-run" in sys.argv:
         return 0
+    if play_audio is not None and not os.path.exists(play_audio):
+        inst_cmd = [sys.executable, os.path.join(BACK, "make_instrumental.py"),
+                    "--song", song]
+        if vocal_level is not None and vocal_level > 0:
+            inst_cmd += ["--vocal-level", str(vocal_level)]
+        rc = subprocess.call(inst_cmd)
+        if rc != 0 or not os.path.exists(play_audio):
+            print("ERROR: instrumental/guide stem unavailable; "
+                  "not rendering with vocals. Fix separation (see above) and retry.")
+            return rc or 1
     if style == "pixel":
         cmd = [sys.executable, os.path.join(BACK, "pixel_theme.py"),
                "--song", song, "--title", title, "--out", out]
@@ -116,6 +161,10 @@ def main():
             cmd += ["--theme", theme]
         if scene:
             cmd += ["--scene", scene]
+        if karaoke:
+            cmd += ["--karaoke"]
+        if play_audio is not None:
+            cmd += ["--instrumental", play_audio]
     else:
         # Cinematic scenes cannot render a pixel theme preset; if a theme is
         # requested explicitly, render it with pixel_theme instead.
@@ -124,7 +173,8 @@ def main():
             style = "pixel"
             cmd = [sys.executable, os.path.join(BACK, "pixel_theme.py"),
                    "--song", song, "--title", title, "--out", out,
-                   "--theme", theme]
+                   "--theme", theme] + (["--karaoke"] if karaoke else []) \
+                  + (["--instrumental", play_audio] if play_audio is not None else [])
             if scene:
                 cmd += ["--scene", scene]
         else:
@@ -132,6 +182,10 @@ def main():
                    "--song", song, "--title", title, "--out", out]
             if scene:
                 cmd += ["--scene", scene]
+            if karaoke:
+                cmd += ["--karaoke"]
+            if play_audio is not None:
+                cmd += ["--instrumental", play_audio]
     rc = subprocess.call(cmd)
 
     # vertical social clip (chorus section), when a pixel theme exists
@@ -140,10 +194,13 @@ def main():
         if win and os.path.exists(os.path.splitext(song)[0] + ".theme.json"):
             clip_out = os.path.splitext(out)[0] + " clip.mp4"
             print(f"social clip: {win[0]:.1f}s - {win[1]:.1f}s")
-            subprocess.call([sys.executable, os.path.join(BACK, "make_clip.py"),
-                             "--song", song, "--title", title,
-                             "--start", str(win[0]), "--end", str(win[1]),
-                             "--out", clip_out])
+            clip_cmd = [sys.executable, os.path.join(BACK, "make_clip.py"),
+                        "--song", song, "--title", title,
+                        "--start", str(win[0]), "--end", str(win[1]),
+                        "--out", clip_out]
+            if play_audio is not None:
+                clip_cmd += ["--instrumental", play_audio]
+            subprocess.call(clip_cmd)
     return rc
 
 

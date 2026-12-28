@@ -388,7 +388,7 @@ def render():
     cmd = [
         ffmpeg, "-y",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-ss", str(START), "-t", str(DUR), "-i", SONG,
+        "-ss", str(START), "-t", str(DUR), "-i", _arg("--instrumental", "") or SONG,
         "-vf", f"scale={OUT_W}:{OUT_H}:flags=neighbor",
         "-af", f"afade=t=in:st=0:d=0.3,afade=t=out:st={max(DUR - 2.0, 0):.2f}:d=2",
         *venc, "-pix_fmt", "yuv420p",

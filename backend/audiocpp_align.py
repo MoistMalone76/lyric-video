@@ -16,7 +16,7 @@ BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 # Install-run resolution (in order): env AUDIOCPP_BIN/AUDIOCPP_MODELS ->
 # project-local audiocpp\ (created by setup_audiocpp.ps1) -> trial folder (dev only).
 # If none exist this script exits with install instructions; align.py is unaffected.
-_TRIAL = r"C:\Projects\audiocpp-trial"
+_TRIAL = os.path.join(BACKEND_DIR, "..", "audiocpp-trial")
 
 
 def _resolve(env, local, trial):

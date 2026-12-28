@@ -69,8 +69,8 @@ def separate_vocals(force=False):
 # Resolution: AUDIOCPP_BIN/AUDIOCPP_MODELS env -> backend\audiocpp\ -> trial folder (dev).
 # audiocpp_cli mishandles paths with spaces and extracts GGUF specs under
 # %TEMP%\audiocpp-gguf, so work is staged in a space-free dir with TEMP redirected there.
-AUDIOCPP_TRIAL_BIN = r"C:\Projects\audiocpp-trial\bin-vulkan\audiocpp_cli.exe"
-AUDIOCPP_TRIAL_MODELS = r"C:\Projects\audiocpp-trial\models"
+AUDIOCPP_TRIAL_BIN = os.path.join(PROJ, "..", "audiocpp-trial", "bin-vulkan", "audiocpp_cli.exe")
+AUDIOCPP_TRIAL_MODELS = os.path.join(PROJ, "..", "audiocpp-trial", "models")
 
 
 def resolve_audiocpp():

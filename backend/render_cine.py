@@ -22,15 +22,21 @@ def _arg(name, default):
 
 SONG = _arg("--song", os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                    "songs", "Moon", "Moon.wav"))
+# --instrumental replaces the played/analysed audio (karaoke backing track);
+# timing and theme still come from SONG.
+AUDIO = _arg("--instrumental", "") or SONG
 OUT = _arg("--out", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "draft_moon_cine.mp4"))
 TITLE = _arg("--title", "Moon")
+KARAOKE = "--karaoke" in sys.argv
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from karaoke import karaoke_window  # noqa: E402
 BG_IMAGE = _arg("--bg", "")
 PALETTE_NAME = _arg("--palette", None)
 SCENE = _arg("--scene", None)
 if SCENE is None or PALETTE_NAME is None:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from song_analysis import analyze
-    _feat = analyze(SONG)
+    _feat = analyze(AUDIO)
     _mood = _feat["mood"]
     _srng = random.Random(os.path.basename(SONG))
     if SCENE is None:
@@ -220,7 +226,7 @@ BASS_ENV = np.array([])
 
 if librosa is not None:
     try:
-        _y, _sr = librosa.load(SONG, sr=22050, mono=True)
+        _y, _sr = librosa.load(AUDIO, sr=22050, mono=True)
         _tempo, _bt = librosa.beat.beat_track(y=_y, sr=_sr, units="time")
         BEATS = [float(b) for b in _bt]
     except Exception:
@@ -746,14 +752,18 @@ def wrap_measured(words, font, max_px):
     return rows
 
 
-def draw_line_text(dl, idx, ln, t):
+def draw_line_text(dl, idx, ln, t, cy=None, dim=1.0):
+    # dim < 1: a neighbouring karaoke line - unsung colour, reduced opacity.
     ls, le, text = ln["start"], ln["end"], ln["text"]
     show_end = min(le, max(ln["last_word_end"] + 2.5, ls + 2.0))
-    if t < ls or t > show_end:
+    if dim >= 1.0 and (t < ls or t > show_end):
         return
-    a_in = min(1.0, (t - ls) / 0.35)
-    a_out = min(1.0, (show_end - t) / 0.45)
-    alpha = max(0.0, min(a_in, a_out))
+    if dim < 1.0:
+        alpha = dim
+    else:
+        a_in = min(1.0, (t - ls) / 0.35)
+        a_out = min(1.0, (show_end - t) / 0.45)
+        alpha = max(0.0, min(a_in, a_out))
     if alpha <= 0.02:
         return
     arabic = is_arabic(text)
@@ -761,12 +771,12 @@ def draw_line_text(dl, idx, ln, t):
     lh = (88 if arabic else 74) if VERTICAL else (66 if arabic else 58)
     t_lh = 46 if VERTICAL else 36
     rows = wrap_measured(text.split(), font, W - TEXT_PAD)
-    translation = TRANSLATIONS[idx] if idx < len(TRANSLATIONS) else ""
+    translation = TRANSLATIONS[idx] if (dim >= 1.0 and idx < len(TRANSLATIONS)) else ""
     t_rows = wrap_measured(translation.split(), f_trans, W - TRANS_PAD) if translation else []
     t_h = len(t_rows) * t_lh
 
     block_h = len(rows) * lh + (18 + t_h if t_rows else 0)
-    top = LYRIC_CY - block_h // 2
+    top = (LYRIC_CY if cy is None else cy) - block_h // 2
 
     p = min(1.0, max(0.0, (t - ls) / max(le - ls, 0.01)))
     key = round(ls, 2)
@@ -777,7 +787,7 @@ def draw_line_text(dl, idx, ln, t):
             display = shape_arabic(" ".join(row))
             rw = font.getlength(display)
             x = (W - rw) / 2
-            c = lerp(COL_UNSUNG, COL_SUNG, p)
+            c = COL_UNSUNG if dim < 1.0 else lerp(COL_UNSUNG, COL_SUNG, p)
             dl.text((x + 2, y + 3), display, font=font, fill=COL_SHADOW + (int(150 * alpha),))
             dl.text((x, y), display, font=font, fill=c + (int(255 * alpha),))
             wi += len(row)
@@ -796,6 +806,8 @@ def draw_line_text(dl, idx, ln, t):
                         c = lerp(COL_UNSUNG, COL_SUNG, (t - ws) / max(we - ws, 0.01))
                 else:
                     c = lerp(COL_UNSUNG, COL_SUNG, p)
+                if dim < 1.0:
+                    c = COL_UNSUNG
                 dl.text((x + 2, y + 3), w, font=font, fill=COL_SHADOW + (int(150 * alpha),))
                 dl.text((x, y), w, font=font, fill=c + (int(255 * alpha),))
                 x += font.getlength(w) + font.getlength(" ")
@@ -918,10 +930,19 @@ def build_frame(t):
     draw_waveform(d, t)
     draw_header(d)
     draw_intro_card(d, t)
-    for idx, ln in enumerate(LINES):
-        if ln["start"] <= t <= ln["end"]:
-            draw_line_text(d, idx, ln, t)
-            break
+    if KARAOKE and LINES:
+        off = 300 if VERTICAL else 115
+        slots = {"prev": LYRIC_CY - off, "current": LYRIC_CY, "next": LYRIC_CY + off}
+        for idx, role in karaoke_window([(ln["start"], ln["end"]) for ln in LINES], t):
+            ln = LINES[idx]
+            live = role == "current" and ln["start"] <= t <= ln["end"]
+            draw_line_text(d, idx, ln, t, cy=slots[role],
+                           dim=1.0 if live else 0.38)
+    else:
+        for idx, ln in enumerate(LINES):
+            if ln["start"] <= t <= ln["end"]:
+                draw_line_text(d, idx, ln, t)
+                break
     draw_end_card(d, t)
     draw_progress(d, t)
 
@@ -947,7 +968,7 @@ def render():
     cmd = [
         ffmpeg, "-y",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-i", SONG,
+        "-i", AUDIO,
         *venc, "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k",
         "-shortest", OUT,

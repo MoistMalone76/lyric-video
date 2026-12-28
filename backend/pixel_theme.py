@@ -31,6 +31,9 @@ def _arg(name, default):
 
 SONG = _arg("--song", os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                    "songs", "Moon", "Moon.wav"))
+# --instrumental replaces the played/analysed audio (karaoke backing track);
+# timing and theme still come from SONG.
+AUDIO = _arg("--instrumental", "") or SONG
 TITLE = _arg("--title", "Badr")
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = _arg("--out", os.path.join(_ROOT, TITLE + ".mp4"))
@@ -79,7 +82,7 @@ INTRO_TITLE_HOLD = 5.0
 INTRO_TITLE_OUT = 6.5
 
 # ---------------------------------------------------------------- analysis
-y, sr = librosa.load(SONG, sr=22050, mono=True)
+y, sr = librosa.load(AUDIO, sr=22050, mono=True)
 DUR = len(y) / sr
 _tempo, _ = librosa.beat.beat_track(y=y, sr=sr)
 BPM = float(np.atleast_1d(_tempo)[0])
@@ -326,6 +329,8 @@ else:
         json.dump(THEME, f, ensure_ascii=False, indent=1)
 
 PAL = {k: tuple(v) for k, v in THEME["palette"].items()}
+# Karaoke mode flag – if present, all lyric lines are drawn with progressive word highlighting.
+KARAOKE = "--karaoke" in sys.argv
 
 if "--theme-only" in sys.argv:
     print(json.dumps(THEME, ensure_ascii=False, indent=1))
@@ -615,27 +620,34 @@ def wrap_measured_hi(words, font, max_px):
     return rows
 
 
-def draw_lyric(layer, idx, t, ls, le, text):
-    if t < ls or t > le:
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from karaoke import karaoke_window  # noqa: E402
+
+
+def draw_lyric(layer, idx, t, ls, le, text, cy=392, dim=1.0):
+    # dim < 1: a neighbouring karaoke line - unsung colour, reduced opacity.
+    if dim >= 1.0 and (t < ls or t > le):
         return
     dl = ImageDraw.Draw(layer)
     p = min(1.0, max(0.0, (t - ls) / max(le - ls, 0.01)))
+    alpha = int(255 * dim)
     if is_arabic(text):
         rows = wrap_measured_hi(text.split(), font_ar_hi, OUT_W - 300)
-        y = 392 - (len(rows) * 64) // 2
+        y = cy - (len(rows) * 64) // 2
         for row in rows:
             disp = shape_ar(" ".join(row))
             tw = font_ar_hi.getlength(disp)
             x = (OUT_W - tw) / 2
-            dl.text((x + 2, y + 3), disp, font=font_ar_hi, fill=(6, 5, 12, 255))
-            dl.text((x, y), disp, font=font_ar_hi,
-                    fill=lerp(PAL["lyric"], PAL["sung"], p) + (255,))
+            dl.text((x + 2, y + 3), disp, font=font_ar_hi, fill=(6, 5, 12, alpha))
+            c = PAL["lyric"] if dim < 1.0 else lerp(PAL["lyric"], PAL["sung"], p)
+            dl.text((x, y), disp, font=font_ar_hi, fill=c + (alpha,))
             y += 64
-        draw_translation(dl, idx, y + 4)
+        if dim >= 1.0:
+            draw_translation(dl, idx, y + 4)
         return
     words = text.split()
     rows = wrap_measured_hi(words, f_lyric_hi, OUT_W - 300)
-    y0 = 392 - (len(rows) * 46) // 2
+    y0 = cy - (len(rows) * 46) // 2
     wi = 0
     key = round(ls, 2)
     for ri, row in enumerate(rows):
@@ -654,11 +666,14 @@ def draw_lyric(layer, idx, t, ls, le, text):
                     c = lerp(PAL["lyric"], PAL["sung"], (t - ws) / max(we - ws, 0.01))
             else:
                 c = lerp(PAL["lyric"], PAL["sung"], p)
-            dl.text((x + 2, y + 3), w, font=f_lyric_hi, fill=(6, 5, 12, 255))
-            dl.text((x, y), w, font=f_lyric_hi, fill=c + (255,))
+            if dim < 1.0:
+                c = PAL["lyric"]
+            dl.text((x + 2, y + 3), w, font=f_lyric_hi, fill=(6, 5, 12, alpha))
+            dl.text((x, y), w, font=f_lyric_hi, fill=c + (alpha,))
             x += f_lyric_hi.getlength(w) + f_lyric_hi.getlength(" ")
             wi += 1
-    draw_translation(dl, idx, y0 + len(rows) * 46 + 8)
+    if dim >= 1.0:
+        draw_translation(dl, idx, y0 + len(rows) * 46 + 8)
 
 
 def draw_translation(dl, idx, y):
@@ -782,10 +797,18 @@ def build_frame(t):
     layer = Image.new("RGBA", (OUT_W, OUT_H), (0, 0, 0, 0))
     draw_header(layer)
     draw_intro_title(layer, t)
-    for idx, (ls, le, text) in enumerate(LINES):
-        if ls <= t <= le:
-            draw_lyric(layer, idx, t, ls, le, text)
-            break
+    if KARAOKE:
+        slots = {"prev": 272, "current": 392, "next": 512}
+        for idx, role in karaoke_window([(ls, le) for ls, le, _ in LINES], t):
+            ls, le, text = LINES[idx]
+            live = role == "current" and ls <= t <= le
+            draw_lyric(layer, idx, t, ls, le, text, cy=slots[role],
+                       dim=1.0 if live else 0.38)
+    else:
+        for idx, (ls, le, text) in enumerate(LINES):
+            if ls <= t <= le:
+                draw_lyric(layer, idx, t, ls, le, text)
+                break
     draw_end_card(layer, t)
     img = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
 
@@ -805,7 +828,7 @@ def render():
     cmd = [
         ffmpeg, "-y",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OUT_W}x{OUT_H}", "-r", str(FPS), "-i", "-",
-        "-i", SONG,
+        "-i", AUDIO,
         *venc, "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-shortest", OUT,
     ]

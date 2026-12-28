@@ -17,5 +17,11 @@ Thumbs.db
 # Logs
 *.log
 
-# Generated video outputs (root level)
+# Music, stems and generated videos: local working files only, never in the repo
 /*.mp4
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.ogg
