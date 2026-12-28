@@ -14,10 +14,10 @@ name or path under `backend\songs`; `--out` defaults to this folder.
 
 | Folder in `backend\songs\` | Audio | LRC `[ti:]` | Video title argument | Outputs in project root |
 |---|---|---|---|---|
-| `Quick Fixed` | `Quick Fixed.flac` | `Quick Fixed` | `Quick Fixes` | `Quick Fixes.mp4` (pixel, 263.5 s), `Quick Fixes clip.mp4` (136.4-171.3 s) |
-| `DRTSP - Chipmunk Vers. Terima Kasih untuk Segalanya` | same name `.wav` | `Terima Kasih untuk Segalanya` | `Terima Kasih untuk Segalanya` | `Terima Kasih untuk Segalanya.mp4` (pixel, 224.0 s), `Terima Kasih untuk Segalanya clip.mp4` (68.6-97.2 s) |
-| `Moon` | `Moon.wav` | `Moon` | `Badr` | `Badr.mp4` (cinematic 1280x720), `Badr mobile.mp4` (vertical cinematic 1080x1920), `Badr_pixel.mp4` (pixel 1280x720) - all 181.3 s; `Badr clip.mp4` (vertical, 113.8-135.07 s) |
-| `DRTSP - Pulang` | `DRTSP - Pulang.wav` | `DRTSP - Pulang` | `DRTSP - Pulang` | `DRTSP - Pulang.mp4` (pixel kampung, 247.6 s), `DRTSP - Pulang clip.mp4` (96-120 s) |
+| `Quick Fixed` | `Quick Fixed.flac` | `Quick Fixed` | `Quick Fixes` | `Quick Fixes.mp4` (pixel, 263.5 s), `Quick Fixes clip.mp4` (136.4-171.3 s), `Quick Fixes karaoke.mp4` (karaoke + 25% guide vocal) |
+| `DRTSP - Chipmunk Vers. Terima Kasih untuk Segalanya` | same name `.wav` | `Terima Kasih untuk Segalanya` | `Terima Kasih untuk Segalanya` | `Terima Kasih untuk Segalanya.mp4` (pixel, 224.0 s), `Terima Kasih untuk Segalanya clip.mp4` (68.6-97.2 s), `Terima Kasih untuk Segalanya karaoke.mp4` (karaoke + 25% guide) |
+| `Moon` | `Moon.wav` | `Moon` | `Badr` | `Badr.mp4` (cinematic 1280x720), `Badr mobile.mp4` (vertical cinematic 1080x1920), `Badr_pixel.mp4` (pixel 1280x720) - all 181.3 s; `Badr clip.mp4` (vertical, 113.8-135.07 s); `Badr karaoke.mp4` (cinematic karaoke + 25% guide) |
+| `DRTSP - Pulang` | `DRTSP - Pulang.wav` | `DRTSP - Pulang` | `DRTSP - Pulang` | `DRTSP - Pulang.mp4` (pixel kampung, 247.6 s), `DRTSP - Pulang clip.mp4` (96-120 s), `DRTSP - Pulang karaoke.mp4` (karaoke + 25% guide) + auto clip |
 
 Moon is the `Badr` audio: its LRC header stays `Moon`, the video title is `Badr`,
 and only Moon has `Moon.translations.txt`. `9mm` was removed from the project.
@@ -125,6 +125,18 @@ line so the centre stays free for the end card. The window logic lives in
 `backend\karaoke.py` (`karaoke_window`). Without `--karaoke` every render is
 unchanged. The auto social clip is not karaoke-styled. A song without
 `<song>.timing.json` renders as before (no lyrics to window).
+
+Karaoke version for every song (standard sing-along version: karaoke display
+plus a 25% guide vocal over the backing track; the first run per song builds
+`stems\<song>_vocalmix25.wav`, about 1-2 minutes, then it is reused):
+```
+python backend\make_video.py --song "backend\songs\Quick Fixed\Quick Fixed.flac" --title "Quick Fixes" --style pixel --karaoke --vocal-level 0.25 --out "C:\Projects\lyric-video\Quick Fixes karaoke.mp4"
+python backend\make_video.py --song "backend\songs\DRTSP - Chipmunk Vers. Terima Kasih untuk Segalanya\DRTSP - Chipmunk Vers. Terima Kasih untuk Segalanya.wav" --title "Terima Kasih untuk Segalanya" --style pixel --karaoke --vocal-level 0.25 --out "C:\Projects\lyric-video\Terima Kasih untuk Segalanya karaoke.mp4"
+python backend\make_video.py --song "backend\songs\Moon\Moon.wav" --title "Badr" --style cinematic --karaoke --vocal-level 0.25 --out "C:\Projects\lyric-video\Badr karaoke.mp4"
+python backend\make_video.py --song "backend\songs\DRTSP - Pulang\DRTSP - Pulang.wav" --title "DRTSP - Pulang" --style pixel --karaoke --vocal-level 0.25 --out "C:\Projects\lyric-video\DRTSP - Pulang karaoke.mp4"
+```
+Drop `--vocal-level 0.25` for full vocals, or use `--no-vocals` for a pure
+backing track. Karaoke outputs are local renders (gitignored like all mp4s).
 
 ### Vocal-free (instrumental) rendering
 `--no-vocals` (with or without `--karaoke`) renders to the backing track
