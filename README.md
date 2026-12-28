@@ -1,10 +1,18 @@
 # Lyric-Video Generator
 
 Turn a song (audio + lyrics) into a **pixel-styled** or **cinematic** lyric video,
-plus a vertical 9:16 clip for social media. Everything runs on your own computer.
-No API keys and no internet connection are needed.
+plus a vertical 9:16 clip for social media. Optional **karaoke mode** shows the
+previous/next lines dimmed around the sung line, and can render to a
+vocal-free backing track (or with a quiet guide vocal). Everything runs on your
+own computer. No API keys and no internet connection are needed.
 
 ## What it looks like
+
+Karaoke mode - previous/next lines dimmed around the sung line:
+
+![Karaoke scene](screenshots/karaoke-scene.png)
+
+Regular pixel scenes:
 
 ![Pixel scene 1](screenshots/pixel-scene-1.png)
 ![Pixel scene 2](screenshots/pixel-scene-2.png)
@@ -14,9 +22,10 @@ No API keys and no internet connection are needed.
 
 - A computer with **Python 3.9 or newer**.
 - The packages listed in `requirements.txt`.
-- **Git LFS** (large audio files are stored with Git LFS). Install it from
-  https://git-lfs.com, then run `git lfs install` once.
-- `ffmpeg` is optional. It is only needed for the optional screenshot step.
+- Song audio and stems are **local only** - they are not in this repository
+  (see `.gitignore`). You supply your own audio files.
+- `ffmpeg` on your PATH is optional. It is only needed by the optional
+  audio.cpp separation/alignment backend; rendering uses a bundled ffmpeg.
 
 ## Step-by-step (for beginners)
 
@@ -71,6 +80,9 @@ No API keys and no internet connection are needed.
 | `--particles stars\|fireflies\|dust` | Choose a particle effect. |
 | `--dry-run` | Show the plan without creating files. |
 | `--no-clip` | Skip the vertical clip. |
+| `--karaoke` | Sing-along mode: prev/next lines dimmed around the sung line. |
+| `--no-vocals` | Render to the instrumental backing track (built on demand). |
+| `--vocal-level 0.25` | Backing track plus a quiet guide vocal at that level (0-1). |
 | `--bg picture.jpg` | Use your own background picture (cinematic mode). |
 
 ## Where files are stored
@@ -85,10 +97,10 @@ No API keys and no internet connection are needed.
 - **Missing `imageio_ffmpeg`** – run `pip install imageio-ffmpeg`.
 - **Audio alignment is slow** – run `backend\setup_audiocpp.ps1` once to install
   the faster native backend (needs Vulkan support).
-- **Tests fail** – make sure the `backend\songs` folder contains the original
-  media files; they are part of the repository.
-- **Fonts not found on Linux/macOS** – the project uses bundled fonts; make sure
-  you cloned with Git LFS so the font files are present.
+- **Tests skipped** – tests that need your local song audio/vocal stems skip
+  automatically when those files are absent (they are not in the repository).
+- **Fonts not found on Linux/macOS** – the project uses bundled fonts in
+  `backend\fonts`; check they cloned correctly.
 
 ## License
 
