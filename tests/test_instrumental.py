@@ -66,6 +66,9 @@ class InstrumentalCliReuse(unittest.TestCase):
 
 class NoVocalsDryRun(unittest.TestCase):
     def _dry(self, song_rel, title, style):
+        song = os.path.join(BACKEND, *song_rel)
+        if not os.path.exists(song):
+            self.skipTest(f"local song audio absent (not in repo): {song}")
         return subprocess.run(
             [sys.executable, "-X", "utf8", os.path.join(BACKEND, "make_video.py"),
              "--song", os.path.join(BACKEND, *song_rel), "--title", title,
@@ -137,6 +140,9 @@ class GuideMixCli(unittest.TestCase):
 
 class VocalLevelDryRun(unittest.TestCase):
     def _dry(self, *extra):
+        song = os.path.join(BACKEND, "songs", "DRTSP - Pulang", "DRTSP - Pulang.wav")
+        if not os.path.exists(song):
+            self.skipTest(f"local song audio absent (not in repo): {song}")
         return subprocess.run(
             [sys.executable, "-X", "utf8", os.path.join(BACKEND, "make_video.py"),
              "--song", os.path.join(BACKEND, "songs", "DRTSP - Pulang",

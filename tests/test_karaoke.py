@@ -51,6 +51,9 @@ class KaraokeCli(unittest.TestCase):
         self.assertIn("pixel", r.stdout)
 
     def test_karaoke_dry_run_cinematic(self):
+        song = os.path.join(BACKEND, "songs", "Moon", "Moon.wav")
+        if not os.path.exists(song):
+            self.skipTest(f"missing song data: {song}")
         r = _dry_run(("songs", "Moon", "Moon.wav"), "Moon", "cinematic")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("cinematic", r.stdout)

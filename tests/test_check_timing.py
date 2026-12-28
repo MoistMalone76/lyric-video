@@ -43,6 +43,10 @@ class GenericChecker(unittest.TestCase):
         self.assertIn("result: OK", r.stdout)
 
     def test_pulang_clean_with_vocal_stem(self):
+        stem = os.path.join(BACKEND, "songs", "DRTSP - Pulang", "stems",
+                            "DRTSP - Pulang_vocals.wav")
+        if not os.path.exists(stem):
+            self.skipTest(f"local vocal stem absent (not in repo): {stem}")
         r = run_checker(os.path.join(BACKEND, "songs", "DRTSP - Pulang", "DRTSP - Pulang.wav"), "--quiet")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("lines: 26  words: 91", r.stdout)
